@@ -24,6 +24,30 @@
           "value": "该猜想问，对于每个有限初始区间，四色染色能否避开两个相邻差均为正斐波那契数的单色三元组，从而判定相应的拉姆齐阈值是否存在。"
         }
       },
+      "review": {
+        "boundary_cases": "For endpoints one and two no strict triple exists. For larger endpoints both bounds are included. Positive Fibonacci indices exclude zero and may repeat.",
+        "correspondence": {
+          "conclusion": "For each positive endpoint one coloring into four available labels breaks at least one adjacent color equality in every qualifying triple.",
+          "correspondence": "Well-ordering makes nonexistence of a least forcing endpoint equivalent to absence of every forcing endpoint. Negating the forcing property at each endpoint gives an avoiding coloring, and such a coloring witnesses failure of forcing at that endpoint.",
+          "definitions": "Section One defines the positive initial interval, successive-gap sequences, and least forcing endpoint. Section Two specifies the positive Fibonacci values and the infinity convention for a nonexistent threshold.",
+          "hypotheses": "The endpoint is positive and the triple lies in the inclusive initial interval in strict increasing order. Each consecutive difference is required independently to be a positive Fibonacci value.",
+          "reviewer": "site-review-Iw9EIzZ1yA6m1FDSB_MgYjsm_YbNuIwwiTDGDk0MY0Y",
+          "scope": "The authorship and target concern the first assertion. The other threshold in the same sentence concerns two colors, four terms and one common gap.",
+          "source_statement": "Section Four, subsection Three, page sixteen, states the nonexistence of the four-color threshold for three-term Fibonacci diffsequences as the first assertion of Conjecture One."
+        },
+        "dependencies": "Mathlib supplies naturals, finite palettes, the interval subtype and Fibonacci numbers. The threshold reading uses well-ordering and classical negation of universal quantification.",
+        "domains": "Lean uses natural endpoints, a closed interval subtype and a four-element finite palette. Relabeling zero through three as one through four preserves color equality.",
+        "evidence": {
+          "audit_sha256": "cb6d36e0993a8e72056340f7f62169b9e5b483c16b5e0ae2b0e0dbf1b97c9ae3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5c4827dd663ed36703dd59503dc179e92ddeac5faa2942011cc950c96a7ef2fc"
+        },
+        "nonvacuity": "At endpoint three the points one, two and three qualify since both differences are one. A constant coloring therefore fails avoidance there.",
+        "preparer": "site-publication-3da60fc4bf6fab11049ae47258cf51866b373032",
+        "reviewer": "site-review-Iw9EIzZ1yA6m1FDSB_MgYjsm_YbNuIwwiTDGDk0MY0Y",
+        "source_sha256": "a7a155876f552c5e4d4ff8dd542f0dbd91cad262f89df4dc03c6350eea95bb6e",
+        "target_digest": "956f9d9394cdb151ad39ecc5ceacbf81c4ce7de029497e22f0d055394ff374dc"
+      },
       "source": {
         "authors": [
           "William J. Wesley"
@@ -34,7 +58,7 @@
         "revision": "3da60fc4bf6fab11049ae47258cf51866b373032",
         "sha256": "a7a155876f552c5e4d4ff8dd542f0dbd91cad262f89df4dc03c6350eea95bb6e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "956f9d9394cdb151ad39ecc5ceacbf81c4ce7de029497e22f0d055394ff374dc"
     }
   }
