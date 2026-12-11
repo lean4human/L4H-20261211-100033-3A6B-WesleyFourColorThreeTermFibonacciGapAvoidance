@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Wesley conjectures that $\\Delta(F,3;4)=\\infty$. For every positive integer $N$, there is a coloring $c:[N]\\to\\{1,2,3,4\\}$",
+      "id": "finite-threshold-and-palette",
+      "lean_fragment": "∀ N : ℕ, 0 < N →\n    ∃ c : Set.Icc (1 : ℕ) N → Fin 4,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that every triple $1\\le x<y<z\\le N$ with $y-x\\in F$ and $z-y\\in F$ satisfies",
+      "id": "interval-and-strict-order",
+      "lean_fragment": "∀ x y z : Set.Icc (1 : ℕ) N,\n        x.val < y.val →\n        y.val < z.val →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $F=\\{f_m:m\\ge 1\\}$, where $f_1=f_2=1$ and $f_{m+2}=f_{m+1}+f_m$ for $m\\ge 1$.",
+      "id": "positive-fibonacci-values",
+      "lean_fragment": "(∃ i : ℕ, 1 ≤ i ∧ y.val - x.val = Nat.fib i) →\n        (∃ j : ℕ, 1 ≤ j ∧ z.val - y.val = Nat.fib j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $y-x\\in F$ and $z-y\\in F$ satisfies $c(x)\\ne c(y)$ or $c(y)\\ne c(z)$. The two gaps may coincide or differ.",
+      "id": "independent-adjacent-gaps",
+      "lean_fragment": "(∃ i : ℕ, 1 ≤ i ∧ y.val - x.val = Nat.fib i) →\n        (∃ j : ℕ, 1 ≤ j ∧ z.val - y.val = Nat.fib j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfies $c(x)\\ne c(y)$ or $c(y)\\ne c(z)$. The two gaps may coincide or differ.",
+      "id": "nonmonochromatic-conclusion",
+      "lean_fragment": "        (∃ j : ℕ, 1 ≤ j ∧ z.val - y.val = Nat.fib j) →\n        ¬ (c x = c y ∧ c y = c z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $\\Delta(D,k;r)$ is the least positive integer $N$ such that every coloring of $[N]$ with $r$ available colors contains a monochromatic $k$-term $D$-diffsequence. It is written as $\\infty$ when no such $N$ exists.",
+      "id": "least-forcing-endpoint",
+      "lean_fragment": "  ∀ N : ℕ, 0 < N →\n    ∃ c : Set.Icc (1 : ℕ) N → Fin 4,\n      ∀ x y z : Set.Icc (1 : ℕ) N,\n        x.val < y.val →\n        y.val < z.val →\n        (∃ i : ℕ, 1 ≤ i ∧ y.val - x.val = Nat.fib i) →\n        (∃ j : ℕ, 1 ≤ j ∧ z.val - y.val = Nat.fib j) →\n        ¬ (c x = c y ∧ c y = c z)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3da60fc4bf6fab11049ae47258cf51866b373032",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target spells out the absence of a finite forcing threshold. It chooses a coloring for each positive endpoint and requires at least one adjacent color change whenever both gaps are positive Fibonacci values.",
+      "credit": "William J. Wesley proposed this conjecture in the first part of Conjecture One on page sixteen of his twenty twenty-five paper in Integers.",
+      "motivation": "Wesley studied Ramsey thresholds for sequences with Fibonacci gaps. The conjecture asks whether four available colors can avoid a monochromatic triple with these gaps in every finite initial interval.",
+      "statement": "Wesley conjectures that $\\Delta(F,3;4)=\\infty$. For every positive integer $N$, there is a coloring $c:[N]\\to\\{1,2,3,4\\}$ such that every triple $1\\le x<y<z\\le N$ with $y-x\\in F$ and $z-y\\in F$ satisfies $c(x)\\ne c(y)$ or $c(y)\\ne c(z)$. The two gaps may coincide or differ.",
+      "title": "Wesley’s conjecture on four-color avoidance of three-term Fibonacci-gap sequences"
+    },
+    "zh": {
+      "contribution": "Lean 陈述对每个正整数上端点各选一个染色。若严格递增三元组的两个相邻差都是正斐波那契数，则至少一对相邻项颜色不同。",
+      "credit": "William J. Wesley 在二〇二五年发表于 Integers 的论文第十六页提出这项命题，列为猜想一的第一项。",
+      "motivation": "Wesley 研究斐波那契差序列的拉姆齐阈值。在每个有限初始区间内用四色避开这类单色三元组，等价于相应的有限强制阈值不存在。",
+      "statement": "Wesley 猜想 $\\Delta(F,3;4)=\\infty$。对每个正整数 $N$，都存在一种染色 $c:[N]\\to\\{1,2,3,4\\}$，使得任意满足 $1\\le x<y<z\\le N$、$y-x\\in F$ 和 $z-y\\in F$ 的三元组都有 $c(x)\\ne c(y)$ 或 $c(y)\\ne c(z)$。两个相邻差可以相同，也可以不同。",
+      "title": "Wesley 关于四色规避三项斐波那契差序列的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-100033-3A6B-WesleyFourColorThreeTermFibonacciGapAvoidance",
+  "review_scope": {
+    "boundary_cases": "For endpoints one and two no strict triple exists. For larger endpoints both bounds are included. Positive Fibonacci indices exclude zero and may repeat.",
+    "correspondence": {
+      "conclusion": "For each positive endpoint one coloring into four available labels breaks at least one adjacent color equality in every qualifying triple.",
+      "correspondence": "Well-ordering makes nonexistence of a least forcing endpoint equivalent to absence of every forcing endpoint. Negating the forcing property at each endpoint gives an avoiding coloring, and such a coloring witnesses failure of forcing at that endpoint.",
+      "definitions": "Section One defines the positive initial interval, successive-gap sequences, and least forcing endpoint. Section Two specifies the positive Fibonacci values and the infinity convention for a nonexistent threshold.",
+      "hypotheses": "The endpoint is positive and the triple lies in the inclusive initial interval in strict increasing order. Each consecutive difference is required independently to be a positive Fibonacci value.",
+      "reviewer": "site-review-Iw9EIzZ1yA6m1FDSB_MgYjsm_YbNuIwwiTDGDk0MY0Y",
+      "scope": "The authorship and target concern the first assertion. The other threshold in the same sentence concerns two colors, four terms and one common gap.",
+      "source_statement": "Section Four, subsection Three, page sixteen, states the nonexistence of the four-color threshold for three-term Fibonacci diffsequences as the first assertion of Conjecture One."
+    },
+    "dependencies": "Mathlib supplies naturals, finite palettes, the interval subtype and Fibonacci numbers. The threshold reading uses well-ordering and classical negation of universal quantification.",
+    "domains": "Lean uses natural endpoints, a closed interval subtype and a four-element finite palette. Relabeling zero through three as one through four preserves color equality.",
+    "nonvacuity": "At endpoint three the points one, two and three qualify since both differences are one. A constant coloring therefore fails avoidance there.",
+    "preparer": "site-publication-3da60fc4bf6fab11049ae47258cf51866b373032",
+    "reviewer": "site-review-Iw9EIzZ1yA6m1FDSB_MgYjsm_YbNuIwwiTDGDk0MY0Y",
+    "source_sha256": "a7a155876f552c5e4d4ff8dd542f0dbd91cad262f89df4dc03c6350eea95bb6e",
+    "target_digest": "956f9d9394cdb151ad39ecc5ceacbf81c4ce7de029497e22f0d055394ff374dc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "William J. Wesley"
+    ],
+    "locator": "Section Four, subsection Three, page sixteen, Conjecture One, first conjunct",
+    "path": "README.md",
+    "prior_credit": "William J. Wesley proposed the four-color, three-term Fibonacci-gap claim as the first conjunct of Conjecture One.",
+    "revision": "3da60fc4bf6fab11049ae47258cf51866b373032",
+    "sha256": "a7a155876f552c5e4d4ff8dd542f0dbd91cad262f89df4dc03c6350eea95bb6e"
+  },
+  "source_digest": "a7a155876f552c5e4d4ff8dd542f0dbd91cad262f89df4dc03c6350eea95bb6e",
+  "sources": {
+    "README.md": {
+      "sha256": "a7a155876f552c5e4d4ff8dd542f0dbd91cad262f89df4dc03c6350eea95bb6e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ N : ℕ, 0 < N →\n    ∃ c : Set.Icc (1 : ℕ) N → Fin 4,\n      ∀ x y z : Set.Icc (1 : ℕ) N,\n        x.val < y.val →\n        y.val < z.val →\n        (∃ i : ℕ, 1 ≤ i ∧ y.val - x.val = Nat.fib i) →\n        (∃ j : ℕ, 1 ≤ j ∧ z.val - y.val = Nat.fib j) →\n        ¬ (c x = c y ∧ c y = c z)\n",
+    "state": "preparing",
+    "target_digest": "956f9d9394cdb151ad39ecc5ceacbf81c4ce7de029497e22f0d055394ff374dc"
+  },
+  "target_id": "proposition"
+}

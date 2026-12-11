@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Endpoints one and two still require a coloring, while strict increase makes the triple condition automatic.",
+      "clause": "finite-threshold-and-palette",
+      "conclusion": "Every positive endpoint has an avoiding coloring. Thus the set of endpoints that force a monochromatic triple is empty.",
+      "definitions": "The four available source labels correspond to the four elements of the Lean palette by relabeling.",
+      "dependencies": "Well-ordering and classical quantifier negation relate the finite-interval form to the threshold definition.",
+      "hypotheses": "The bound is a positive natural number. Surjectivity onto the palette is unnecessary for a coloring.",
+      "nonvacuity": "Every positive interval and the palette are nonempty. At endpoint three a constant coloring fails the avoidance condition.",
+      "quantifiers": "The universal positive endpoint precedes the existential coloring. Different endpoints may use different witnesses.",
+      "scope_and_credit": "This is the first assertion of Wesley’s Conjecture One on page sixteen of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are included. Repeated points fail strictness and fewer than three points admit no strict triple.",
+      "clause": "interval-and-strict-order",
+      "conclusion": "The subsequent gap and color obligations apply to every strictly increasing triple within the inclusive interval.",
+      "definitions": "The interval subtype stores a natural point together with lower bound one and upper bound the endpoint.",
+      "dependencies": "Mathlib supplies the closed interval subtype and the natural order used on the underlying values.",
+      "hypotheses": "The two strict inequalities on the underlying natural values encode exactly the required ordering of the three points.",
+      "nonvacuity": "At endpoint three the ordered triple one, two and three lies in the domain of the two gap tests.",
+      "quantifiers": "All triples of points in the interval are quantified universally after the choice of a single coloring for that endpoint.",
+      "scope_and_credit": "The paper introduces the interval on page one and defines the strictly increasing diffsequence on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero Fibonacci term is omitted. The first two equal terms contribute a single value to the set.",
+      "clause": "positive-fibonacci-values",
+      "conclusion": "The two indexed existence claims give exactly the two required membership tests in the paper’s gap set.",
+      "definitions": "The positive-index natural Fibonacci values follow the specified recurrence with the first two terms equal to one.",
+      "dependencies": "Mathlib’s natural Fibonacci sequence realizes the values beginning one, one, two, three and five.",
+      "hypotheses": "Each gap equals a Fibonacci value at an index of at least one. Strict order makes the two natural differences positive.",
+      "nonvacuity": "Index one witnesses a gap of one, and index three witnesses a gap of two. The membership conditions admit distinct values.",
+      "quantifiers": "Both gap tests existentially quantify over positive natural indices. The witnesses are scoped separately.",
+      "scope_and_credit": "The gap set is Wesley’s positive Fibonacci set on page three of Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One, two and three gives equal gaps. One, two and four gives unequal gaps that both belong to the Fibonacci set.",
+      "clause": "independent-adjacent-gaps",
+      "conclusion": "Equal-gap and unequal-gap triples are both covered by the avoidance requirement when their two gaps qualify.",
+      "definitions": "Under the required strict order the natural subtractions are the ordinary positive differences in the paper.",
+      "dependencies": "The membership equivalence uses the source definition of a diffsequence and the specified positive Fibonacci values.",
+      "hypotheses": "Both gaps must lie in the same prescribed set. The first gap places no equality or distinctness restriction on the second.",
+      "nonvacuity": "Both gap patterns occur within positive initial intervals. The two hypotheses impose a substantive membership test.",
+      "quantifiers": "The first and second gap assumptions use independent existential Fibonacci indices for each qualifying triple.",
+      "scope_and_credit": "This follows Wesley’s page two diffsequence definition. The common-gap condition belongs to the separate arithmetic-progression assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and third colors may coincide if the middle color is different. Pairwise distinct colors also satisfy the clause.",
+      "clause": "nonmonochromatic-conclusion",
+      "conclusion": "At least one of the adjacent color pairs differs exactly when the conjunction of the two adjacent equalities is false.",
+      "definitions": "The three colors are equal exactly when the two adjacent equalities hold simultaneously, by transitivity.",
+      "dependencies": "Equality is decidable on the finite palette, yielding the equivalence of the color disjunction and the negated conjunction.",
+      "hypotheses": "The conclusion is conditional on the interval, strict order and both membership tests for the gaps.",
+      "nonvacuity": "A constant coloring fails at endpoint three because the ordered triple one, two and three has two gaps of one.",
+      "quantifiers": "For every qualifying triple the color conclusion is evaluated using the coloring selected for its endpoint.",
+      "scope_and_credit": "The avoidance direction is Wesley’s first assertion of Conjecture One, expressing absence of forcing by four colors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The infinity convention expresses nonexistence of a finite forcing endpoint. It introduces no new point in the domain.",
+      "clause": "least-forcing-endpoint",
+      "conclusion": "The finite threshold is absent exactly when every positive endpoint admits at least one coloring that avoids all qualifying monochromatic triples.",
+      "definitions": "This assertion specializes the threshold to the Fibonacci gap set, sequence length three and four available colors.",
+      "dependencies": "Well-ordering and classical negation justify the correspondence between threshold nonexistence and the direct Lean statement.",
+      "hypotheses": "Endpoints are positive. Their well-ordering ensures that any nonempty set of forcing endpoints has a least element.",
+      "nonvacuity": "The target includes all positive endpoints without an upper bound. A finite range of avoiding colorings cannot establish it.",
+      "quantifiers": "At a forcing endpoint every coloring contains some monochromatic qualifying triple. Negating this says that some coloring avoids monochromaticity on every qualifying triple at that endpoint.",
+      "scope_and_credit": "Page sixteen records two separately unresolved thresholds. The first is the exact specialization used for this target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5c4827dd663ed36703dd59503dc179e92ddeac5faa2942011cc950c96a7ef2fc",
+  "repository": "lean4human/L4H-20261211-100033-3A6B-WesleyFourColorThreeTermFibonacciGapAvoidance",
+  "reviewer_operation": "site-review-Iw9EIzZ1yA6m1FDSB_MgYjsm_YbNuIwwiTDGDk0MY0Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper defines the interval and strictly increasing diffsequences on pages one and two. Page three specifies the positive Fibonacci values and writes infinity for a nonexistent threshold. Wesley identifies two unresolved thresholds and conjectures their separate nonexistence on page sixteen. The frozen first assertion has all the original conditions and the correct avoidance quantifiers. The separate arithmetic-progression assertion, the proven longer patterns and the finite computations have their own scopes.",
+  "source_digest": "a7a155876f552c5e4d4ff8dd542f0dbd91cad262f89df4dc03c6350eea95bb6e",
+  "target_id": "proposition"
+}
