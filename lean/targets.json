@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-100033-3A6B-WesleyFourColorThreeTermFibonacciGapAvoidance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Wesley conjectures that $\\Delta(F,3;4)=\\infty$. For every positive integer $N$, there is a coloring $c:[N]\\to\\{1,2,3,4\\}$ such that every triple $1\\le x<y<z\\le N$ with $y-x\\in F$ and $z-y\\in F$ satisfies $c(x)\\ne c(y)$ or $c(y)\\ne c(z)$. The two gaps may coincide or differ.",
+          "title": "Wesley’s conjecture on four-color avoidance of three-term Fibonacci-gap sequences",
+          "value": "The conjecture asks whether four colors suffice on every finite initial interval to avoid a monochromatic triple whose two consecutive gaps are positive Fibonacci numbers. This determines whether the corresponding Ramsey threshold exists."
+        },
+        "zh": {
+          "statement": "Wesley 猜想 $\\Delta(F,3;4)=\\infty$。对每个正整数 $N$，都存在一种染色 $c:[N]\\to\\{1,2,3,4\\}$，使得任意满足 $1\\le x<y<z\\le N$、$y-x\\in F$ 和 $z-y\\in F$ 的三元组都有 $c(x)\\ne c(y)$ 或 $c(y)\\ne c(z)$。两个相邻差可以相同，也可以不同。",
+          "title": "Wesley 关于四色规避三项斐波那契差序列的猜想",
+          "value": "该猜想问，对于每个有限初始区间，四色染色能否避开两个相邻差均为正斐波那契数的单色三元组，从而判定相应的拉姆齐阈值是否存在。"
+        }
+      },
+      "source": {
+        "authors": [
+          "William J. Wesley"
+        ],
+        "locator": "Section Four, subsection Three, page sixteen, Conjecture One, first conjunct",
+        "path": "README.md",
+        "prior_credit": "William J. Wesley proposed the four-color, three-term Fibonacci-gap claim as the first conjunct of Conjecture One.",
+        "revision": "3da60fc4bf6fab11049ae47258cf51866b373032",
+        "sha256": "a7a155876f552c5e4d4ff8dd542f0dbd91cad262f89df4dc03c6350eea95bb6e"
+      },
+      "state": "preparing",
+      "target_digest": "956f9d9394cdb151ad39ecc5ceacbf81c4ce7de029497e22f0d055394ff374dc"
+    }
+  }
 }
